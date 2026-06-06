@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "../styles/design-tokens.css";
+
+@theme {
+  --color-glass-bg: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-accent-primary: #8DE4FF;
+  --color-accent-secondary: #C28DFF;
+  --color-bg-main: #02040a;
+  --color-text-main: #e6edf3;
+  --color-text-dim: #7d8590;
+
+  --shadow-depth: 0 8px 32px 0 rgba(0, 0, 0, 0.82);
+}
+
+/* Reset and Global Styles */
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-family: var(--font-outfit);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

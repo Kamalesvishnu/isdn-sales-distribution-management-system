@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // GLOBAL CATCH-ALL: Allow any authenticated user full access 
+    // This is the most robust way to ensure transactions succeed during development.
+    match /{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Public access for catalog data (Product & RDC info)
+    match /products/{productId} {
+      allow read: if true;
+    }
+    
+    match /rdcs/{rdcId} {
+      allow read: if true;
+    }
+    
+    match /inventory/{inventoryId} {
+      allow read: if true;
+    }
+  }
+}

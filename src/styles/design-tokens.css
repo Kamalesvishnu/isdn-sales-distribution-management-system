@@ -1,0 +1,129 @@
+:root {
+  /* Modern UI 2026 Design Tokens (Bridged with Tailwind 4 Theme) */
+  --glass-bg: var(--color-glass-bg);
+  --glass-border: var(--color-glass-border);
+  --glass-blur: blur(25px) saturate(180%);
+
+  --accent-primary: var(--color-accent-primary);
+  --accent-secondary: var(--color-accent-secondary);
+  --accent-glow: 0 0 24px rgba(141, 228, 255, 0.4);
+
+  --bg-main: var(--color-bg-main);
+  --text-main: var(--color-text-main);
+  --text-dim: var(--color-text-dim);
+
+  --depth-shadow: var(--shadow-depth);
+  --depth-glow: inset 0 0 1px 1px rgba(255, 255, 255, 0.1);
+
+  --font-outfit: var(--font-outfit);
+}
+
+/* Base resets handled by Tailwind @import "tailwindcss" in globals.css */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--depth-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.3s ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 60px 0 rgba(0, 0, 0, 0.95);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-modern {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 14px 28px;
+  border-radius: 14px;
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-modern:hover {
+  background: var(--accent-primary);
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: var(--accent-glow);
+  border-color: transparent;
+}
+
+.btn-modern:active {
+  transform: scale(0.98);
+}
+
+/* 2026 Animated Background Patterns */
+.bg-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: var(--bg-main);
+  overflow: hidden;
+}
+
+.bg-mesh::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 70% 30%, rgba(141, 228, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 30% 70%, rgba(194, 141, 255, 0.08) 0%, transparent 45%);
+  animation: mesh-rotate 40s linear infinite;
+}
+
+@keyframes mesh-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
